@@ -129,6 +129,23 @@ async function startPreview() {
     });
 }
 
+async function checkServicesContact(page) {
+    const reviewLinks = page.getByRole('link', { name: 'Request a free workflow review', exact: true });
+    assert.equal(await reviewLinks.count(), 2);
+    for (const link of await reviewLinks.all()) {
+        assert.equal(await link.isVisible(), true);
+        const uri = new URL(await link.getAttribute('href'));
+        assert.equal(uri.protocol, 'mailto:');
+        assert.equal(uri.pathname, 'wizardordinals@gmail.com');
+        assert.equal(uri.searchParams.get('subject'), 'Workflow review');
+        assert.match(uri.searchParams.get('body'), /Company:.*\r\nRepetitive workflow:.*\r\nCurrent tools:.*\r\nDesired improvement:/);
+    }
+    await page.keyboard.press('Tab');
+    const active = page.locator(':focus');
+    assert.equal(await active.getAttribute('href'), await reviewLinks.first().getAttribute('href'));
+    assert.equal(await active.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+}
+
 fs.mkdirSync(out, { recursive: true });
 
 (async () => {
@@ -139,13 +156,15 @@ fs.mkdirSync(out, { recursive: true });
     for (const [label, route] of [
         ['research', '/research.html'],
         ['home', '/'],
+        ['services', '/services.html'],
         ['evidence', '/work/evidence.html'],
         ['case', '/case-studies/cipherloop.html'],
         ['shadow', '/case-studies/shadow.html']
     ]) {
         if (process.env.PORTFOLIO_QA_PAGE && process.env.PORTFOLIO_QA_PAGE !== label) continue;
         for (const width of [320, 390, 768, 1280, 1440]) {
-            const context = await browser.newContext({ viewport: { width, height: 900 } });
+            const height = label === 'services' ? ({ 320: 568, 390: 700 }[width] ?? 900) : 900;
+            const context = await browser.newContext({ viewport: { width, height } });
             const page = await context.newPage();
             const errors = [];
             const researchRequests = [];
@@ -194,6 +213,12 @@ fs.mkdirSync(out, { recursive: true });
                 fonts: document.fonts.check('16px "Space Grotesk"'),
                 fontFaces: document.fonts.size
             }));
+            if (label === 'services' && (width === 320 || width === 390)) {
+                for (const selector of ['h1', '.services-lead', '.services-byline', '#services-intro .button--primary']) {
+                    const bounds = await page.locator(selector).boundingBox();
+                    assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= height, `${selector} in the first mobile viewport`);
+                }
+            }
             await page.keyboard.press('Tab');
             assert.equal(await page.locator(':focus').textContent(), 'Skip to content');
             assert.equal(await page.locator('.skip-link').evaluate(el => getComputedStyle(el).clipPath), 'none');
@@ -205,6 +230,14 @@ fs.mkdirSync(out, { recursive: true });
                 [],
                 `${label} axe ${width}`
             );
+            if (label === 'services') {
+                await checkServicesContact(page);
+                if (width === 390) {
+                    const evidenceLinks = await page.locator('#engineering dt a').evaluateAll(links => links.map(link => link.href));
+                    assert.ok(evidenceLinks.length > 0);
+                    for (const url of evidenceLinks) assert.equal((await page.request.get(url)).status(), 200, url);
+                }
+            }
             if (label === 'home') {
                 const opening = await page.evaluate(() => {
                     const ids = ['top', 'about', 'now', 'curiosity', 'principles', 'work'];
@@ -463,7 +496,11 @@ fs.mkdirSync(out, { recursive: true });
                 assert.equal(await page.locator('.system-figure').evaluate(el => getComputedStyle(el, '::after').animationName), 'none');
             await page.emulateMedia({ reducedMotion: 'no-preference' });
             await page.goto(base + route, { waitUntil: 'networkidle' });
-            if (label === 'home' || width === 320 || width === 390 || width === 1440 || (label === 'research' && width === 768)) {
+            const capture =
+                label === 'services'
+                    ? width === 320 || width === 1440
+                    : label === 'home' || width === 320 || width === 390 || width === 1440 || (label === 'research' && width === 768);
+            if (capture) {
                 if (label === 'home') {
                     await page.locator('.jonah-artwork img').scrollIntoViewIfNeeded();
                     await page.locator('.jonah-artwork img').evaluate(img => img.decode());
@@ -480,17 +517,14 @@ fs.mkdirSync(out, { recursive: true });
                     for (const section of ['systems-map', 'recent-work', 'evidence-ledger', 'project-registry'])
                         await page.locator(`#${section}`).screenshot({ path: path.join(out, `${section}-${width}.png`) });
                 }
-                const featureVisual =
-                    label === 'home'
-                        ? '.doors-threshold'
-                        : label === 'evidence'
-                          ? '.evidence-flow'
-                          : label === 'shadow'
-                            ? '.decision-timeline'
-                            : label === 'research'
-                              ? '.research-spine'
-                              : '.system-figure';
-                await page.locator(featureVisual).screenshot({ path: path.join(out, `diagram-${label}-${width}.png`) });
+                const featureVisual = {
+                    home: '.doors-threshold',
+                    evidence: '.evidence-flow',
+                    shadow: '.decision-timeline',
+                    research: '.research-spine',
+                    case: '.system-figure'
+                }[label];
+                if (featureVisual) await page.locator(featureVisual).screenshot({ path: path.join(out, `diagram-${label}-${width}.png`) });
                 if (label === 'research') {
                     for (const id of ['position', 'e4', 'e4-1', 'e7', 'e7-1', 'frontier', 'questions', 'limits', 'evidence']) {
                         await page.locator(`#${id}`).screenshot({ path: path.join(out, `${id}-research-${width}.png`) });
@@ -524,7 +558,7 @@ fs.mkdirSync(out, { recursive: true });
                             ]
                           : [])
                   ];
-        for (const mode of modes) {
+        for (const mode of label === 'services' ? ['no-js', 'blocked-fonts', 'large-text-320'] : modes) {
             const context = await browser.newContext({
                 viewport: { width: mode === 'large-text-320' ? 320 : 390, height: 844 },
                 javaScriptEnabled: mode !== 'no-js' && mode !== 'offline',
@@ -699,6 +733,11 @@ fs.mkdirSync(out, { recursive: true });
                 await page.keyboard.press('Enter');
             }
             assert.equal(await page.locator('a[href="mailto:wizardordinals@gmail.com"]').first().isVisible(), true);
+            if (label === 'services') {
+                assert.equal(await page.locator('#workflow-review ol > li').count(), 4);
+                assert.equal(await page.getByRole('link', { name: 'wizardordinals@gmail.com', exact: true }).isVisible(), true);
+                await checkServicesContact(page);
+            }
             if (label === 'evidence')
                 assert.equal(
                     await page.locator('.work-card').evaluateAll(cards => cards.every(el => getComputedStyle(el).opacity === '1')),
@@ -707,6 +746,12 @@ fs.mkdirSync(out, { recursive: true });
             results.push({ page: label, mode, result: 'pass' });
             assert.deepEqual(errors, [], `${label} page errors in ${mode}`);
             if (label === 'home') await page.screenshot({ path: path.join(out, `${mode}-home.png`), fullPage: true });
+            if (label === 'home' && mode === 'no-js') {
+                const entrance = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work with me', exact: true });
+                await entrance.focus();
+                assert.equal(await entrance.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+                await Promise.all([page.waitForURL(base + '/services.html'), page.keyboard.press('Enter')]);
+            }
             if (label === 'research') {
                 await page.goto(base + route, { waitUntil: 'networkidle' });
                 if (mode.startsWith('large-text')) await page.addStyleTag({ content: 'html { font-size: 200%; }' });

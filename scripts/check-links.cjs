@@ -5,6 +5,7 @@ const root = process.cwd();
 const pages = [
     'index.html',
     'research.html',
+    'services.html',
     ...fs
         .readdirSync('work')
         .filter(f => f.endsWith('.html'))
@@ -50,6 +51,9 @@ assert.ok(homepage.includes('mailto:wizardordinals@gmail.com'));
 const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 assert.equal(config.cleanUrls, true, '/research depends on the existing cleanUrls mapping');
 assert.equal(config.trailingSlash, false);
+const services = fs.readFileSync('services.html', 'utf8');
+assert.ok(services.includes('<link rel="canonical" href="https://www.jaysystems.dev/services"'));
+assert.ok(!services.includes('<script'), 'Services must remain authored static HTML');
 assert.ok(homepage.includes('href="/research.html"'), 'Homepage research entrance');
 const research = fs.readFileSync('research.html', 'utf8');
 assert.ok(research.includes('<link rel="canonical" href="https://www.jaysystems.dev/research"'));

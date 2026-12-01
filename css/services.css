@@ -1,0 +1,91 @@
+.services {
+    --services-gutter: clamp(2rem, 6vw, 6rem);
+    max-width: 70rem;
+}
+.services-intro {
+    padding-block: clamp(2rem, 6vw, 6rem) clamp(2.75rem, 7vw, 6rem);
+}
+.services-intro .eyebrow,
+.services-section .eyebrow {
+    margin-bottom: 0.9rem;
+    color: var(--accent);
+}
+.services-intro h1,
+.services-section h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    text-wrap: balance;
+}
+.services-intro h1 {
+    max-width: 17ch;
+    font-size: clamp(2.65rem, 7.15vw, 6.25rem);
+    line-height: 0.99;
+}
+.services-lead {
+    max-width: 51ch;
+    margin-top: 1.4rem;
+    color: var(--text-primary);
+    font-size: clamp(1.0625rem, 2.1vw, 1.35rem);
+    line-height: 1.45;
+}
+.services-byline {
+    max-width: 58ch;
+    margin-top: 0.75rem;
+}
+.services .hero__actions {
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.35rem;
+}
+.services-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    align-items: start;
+    gap: 1.3rem var(--services-gutter);
+    padding-block: clamp(2.25rem, 6vw, 5rem);
+    border-top: 1px solid var(--border-color);
+}
+.services-section h2 {
+    font-size: clamp(1.9rem, 4vw, 3.4rem);
+    line-height: 1.03;
+    text-wrap: pretty;
+}
+.services-note {
+    max-width: 34ch;
+    margin-top: 0.9rem;
+    font-size: 0.95rem;
+}
+.services-friction,
+.services-steps {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding-inline-start: 1.35em;
+    color: var(--text-secondary);
+}
+.services-friction li::marker,
+.services-steps li::marker {
+    color: var(--accent);
+}
+.services-steps strong {
+    color: var(--text-primary);
+}
+.services-rows {
+    margin: 0;
+}
+.services-rows > div + div {
+    margin-top: 0.95rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border-color);
+}
+.services-rows dt {
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+.services-rows a {
+    text-decoration-color: var(--accent);
+}
+@media (max-width: 760px) {
+    .services-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
