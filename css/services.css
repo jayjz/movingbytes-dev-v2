@@ -84,6 +84,31 @@
 .services-rows a {
     text-decoration-color: var(--accent);
 }
+.services-call-note {
+    margin-top: 0.65rem;
+    font-size: 0.875rem;
+}
+@media (max-width: 480px) {
+    .services-intro {
+        padding-block-start: 1.5rem;
+    }
+    .services-intro .eyebrow {
+        margin-bottom: 0.6rem;
+    }
+    .services-intro h1 {
+        font-size: clamp(2.1rem, 8vw, 2.65rem);
+        line-height: 1.06;
+    }
+    .services-lead {
+        margin-top: 0.85rem;
+    }
+    .services-byline {
+        margin-top: 0.5rem;
+    }
+    .services-intro .hero__actions {
+        margin-top: 0.85rem;
+    }
+}
 @media (max-width: 760px) {
     .services-section {
         grid-template-columns: minmax(0, 1fr);
