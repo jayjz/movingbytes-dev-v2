@@ -114,3 +114,16 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+@media (max-width: 360px) {
+    .services {
+        width: calc(100% - 1.5rem);
+    }
+    .services-intro {
+        padding-block-start: 1rem;
+    }
+    .services-byline {
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+}
