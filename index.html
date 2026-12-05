@@ -148,7 +148,7 @@
                                     <circle cx="127" cy="128" r="49" fill="#111418" stroke="#585c60" stroke-width="4" />
                                     <circle cx="127" cy="128" r="43" fill="#353b3e" stroke="#ff6a29" stroke-width="3" />
                                     <circle cx="212" cy="123" r="32" fill="#111418" stroke="#64686a" stroke-width="3" />
-                                    <g class="observer-eye observer-eye--left" style="transform-origin: 127px 129px">
+                                    <g class="observer-eye observer-eye--left">
                                         <ellipse cx="127" cy="129" rx="36" ry="38" fill="#eee9dc" />
                                         <g clip-path="url(#left-window)">
                                             <g class="observer-pupil">
@@ -158,7 +158,7 @@
                                             </g>
                                         </g>
                                     </g>
-                                    <g class="observer-eye observer-eye--right" style="transform-origin: 212px 123px">
+                                    <g class="observer-eye observer-eye--right">
                                         <ellipse cx="212" cy="123" rx="23" ry="26" fill="#eee9dc" />
                                         <g clip-path="url(#right-window)">
                                             <g class="observer-pupil">
@@ -381,28 +381,28 @@
                             <div class="decision-samples">
                                 <div class="decision-sample" data-confidence="0.95" data-correct="true" data-accepted="true">
                                     <p class="sample-confidence">A <span>0.95</span></p>
-                                    <div class="sample-meter" aria-hidden="true"><span style="height: 95%"></span></div>
+                                    <div class="sample-meter" aria-hidden="true"><span class="sample-meter__fill--95"></span></div>
                                     <p class="sample-outcome">Correct</p>
                                     <p class="sample-values">Prediction 1 · Reference 1</p>
                                     <p class="sample-admission">Accepted</p>
                                 </div>
                                 <div class="decision-sample" data-confidence="0.90" data-correct="false" data-accepted="true">
                                     <p class="sample-confidence">B <span>0.90</span></p>
-                                    <div class="sample-meter" aria-hidden="true"><span style="height: 90%"></span></div>
+                                    <div class="sample-meter" aria-hidden="true"><span class="sample-meter__fill--90"></span></div>
                                     <p class="sample-outcome">Incorrect</p>
                                     <p class="sample-values">Prediction 0 · Reference 1</p>
                                     <p class="sample-admission">Accepted</p>
                                 </div>
                                 <div class="decision-sample" data-confidence="0.60" data-correct="true" data-accepted="false">
                                     <p class="sample-confidence">C <span>0.60</span></p>
-                                    <div class="sample-meter" aria-hidden="true"><span style="height: 60%"></span></div>
+                                    <div class="sample-meter" aria-hidden="true"><span class="sample-meter__fill--60"></span></div>
                                     <p class="sample-outcome">Correct</p>
                                     <p class="sample-values">Prediction 1 · Reference 1</p>
                                     <p class="sample-admission">Deferred</p>
                                 </div>
                                 <div class="decision-sample" data-confidence="0.40" data-correct="true" data-accepted="false">
                                     <p class="sample-confidence">D <span>0.40</span></p>
-                                    <div class="sample-meter" aria-hidden="true"><span style="height: 40%"></span></div>
+                                    <div class="sample-meter" aria-hidden="true"><span class="sample-meter__fill--40"></span></div>
                                     <p class="sample-outcome">Correct</p>
                                     <p class="sample-values">Prediction 0 · Reference 0</p>
                                     <p class="sample-admission">Deferred</p>

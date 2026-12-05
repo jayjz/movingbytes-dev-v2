@@ -146,11 +146,70 @@ async function checkServicesContact(page) {
     assert.equal(await active.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
 }
 
+// Mirror the catch-all Vercel header on local documents in a separate context.
+async function checkContentSecurityPolicy(browser) {
+    const config = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../vercel.json'), 'utf8'));
+    const rules = config.headers.find(rule => rule.source === '/(.*)').headers;
+    const policy = rules.find(header => header.key.toLowerCase() === 'content-security-policy').value;
+    assert.ok(!policy.includes('unsafe-inline') && !policy.includes('unsafe-eval'));
+    assert.ok(!rules.some(header => header.key.toLowerCase() === 'x-xss-protection'));
+
+    const context = await browser.newContext();
+    try {
+        await context.route('**/*', async route => {
+            const request = route.request();
+            if (request.resourceType() !== 'document' || new URL(request.url()).origin !== new URL(base).origin) {
+                await route.continue();
+                return;
+            }
+            const response = await route.fetch();
+            await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': policy } });
+        });
+        await context.addInitScript(() => {
+            window.cspViolations = [];
+            document.addEventListener('securitypolicyviolation', event => {
+                window.cspViolations.push([event.effectiveDirective, event.blockedURI]);
+            });
+        });
+        const page = await context.newPage();
+        for (const route of [
+            '/',
+            '/services.html',
+            '/research.html',
+            '/work/',
+            '/work/evidence.html',
+            '/case-studies/cipherloop.html',
+            '/case-studies/shadow.html'
+        ]) {
+            const response = await page.goto(base + route, { waitUntil: 'networkidle' });
+            assert.equal(response.status(), 200);
+            assert.equal(response.headers()['content-security-policy'], policy);
+            assert.deepEqual(await page.evaluate(() => window.cspViolations), [], `Policy violations on ${route}`);
+            if (route === '/') {
+                for (const height of [95, 90, 60, 40]) {
+                    const fill = page.locator(`.sample-meter__fill--${height}`);
+                    const ratio = await fill.evaluate(
+                        el => el.getBoundingClientRect().height / el.parentElement.getBoundingClientRect().height
+                    );
+                    assert.ok(Math.abs(ratio - height / 100) < 0.01, `Meter height under CSP: ${height}%`);
+                }
+                const origins = await page
+                    .locator('.observer-eye')
+                    .evaluateAll(eyes => eyes.map(eye => getComputedStyle(eye).transformOrigin));
+                assert.deepEqual(origins, ['127px 129px', '212px 123px']);
+            }
+        }
+    } finally {
+        await context.close();
+    }
+}
+
 fs.mkdirSync(out, { recursive: true });
 
 (async () => {
     await startPreview();
     browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), headless: true });
+    if (!process.env.PORTFOLIO_QA_PAGE) await checkContentSecurityPolicy(browser);
     const results = [];
     let researchArgument;
     for (const [label, route] of [
