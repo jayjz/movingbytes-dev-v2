@@ -1763,28 +1763,3 @@
         padding-block: 2.5rem 3rem;
     }
 }
-
-/* Keep decorative transforms and meter sizes in the stylesheet for CSP. */
-.observer-eye--left {
-    transform-origin: 127px 129px;
-}
-
-.observer-eye--right {
-    transform-origin: 212px 123px;
-}
-
-.sample-meter__fill--95 {
-    height: 95%;
-}
-
-.sample-meter__fill--90 {
-    height: 90%;
-}
-
-.sample-meter__fill--60 {
-    height: 60%;
-}
-
-.sample-meter__fill--40 {
-    height: 40%;
-}

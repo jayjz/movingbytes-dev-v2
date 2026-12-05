@@ -186,8 +186,8 @@ async function checkContentSecurityPolicy(browser) {
             assert.equal(response.headers()['content-security-policy'], policy);
             assert.deepEqual(await page.evaluate(() => window.cspViolations), [], `Policy violations on ${route}`);
             if (route === '/') {
-                for (const height of [95, 90, 60, 40]) {
-                    const fill = page.locator(`.sample-meter__fill--${height}`);
+                for (const [index, height] of [95, 90, 60, 40].entries()) {
+                    const fill = page.locator('.sample-meter span').nth(index);
                     const ratio = await fill.evaluate(
                         el => el.getBoundingClientRect().height / el.parentElement.getBoundingClientRect().height
                     );
