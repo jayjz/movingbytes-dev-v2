@@ -9,6 +9,8 @@ Create a professional surface that makes engineering judgment legible to hiring 
 
 ## Start with the source of truth
 
+Current AGENTS.md defines commercial-first positioning. This skill supports evidence and design rather than a competing homepage identity. Keep research proportional to the current task; do not require new source surveys or multiple concepts for an already scoped implementation.
+
 Read `AGENTS.md`, `docs/design-system.md`, `docs/project-evidence.md`, `docs/portfolio-redesign.md`, `docs/verification.md`, the relevant page HTML/CSS, and its QA record before proposing a direction. Treat project evidence and source commits as the authority for technical claims; a README, screenshot, or mockup is not proof by itself. Preserve the existing architecture unless the task authorizes a change.
 
 ## Research and design workflow
@@ -24,7 +26,7 @@ For video, review captions/transcript only when actually accessible and permitte
 
 ## Operating principles
 
-- **First viewport:** say who Jay is, what kind of engineering work is demonstrated, and give one clear route into the strongest evidence. Personality supports orientation; it does not replace it.
+- **First viewport:** state the customer's operational problem, bounded offer and next action on commercial pages. Relevant engineering evidence and Jay's background support credibility; personality supports orientation, not a competing offer.
 - **Selection and hierarchy:** feature few projects deeply; label maturity, role, evidence level, and limits plainly. Weak or speculative work must not receive flagship treatment.
 - **Case study:** orient first (problem, role, scope, constraints, evidence); then show decisions, artifacts, implementation, verification, limits, and next steps. Provide anchors for long pages and a useful skim path.
 - **Visual evidence:** use real screenshots, source-derived diagrams, measured outputs, or candid process artifacts with captions. Label conceptual graphics. Never fabricate product UI, metrics, users, or telemetry.
@@ -66,6 +68,6 @@ Score each 0-2 with notes: orientation, project/evidence hierarchy, claim credib
 ## Handoff and iteration
 
 - **Research to design:** hand off a source log, synthesis, current-site audit, decision brief, and asset/evidence inventory.
-- **Design to implementation:** obtain direction approval; implement one bounded milestone only. Do not change claims, architecture, or deployment policy without explicit approval.
+- **Design to implementation:** use the current owner-approved direction; implement one bounded milestone only. Do not change claims, architecture, or deployment policy without explicit approval.
 - **Implementation to QA:** run repository checks, capture the agreed desktop/mobile routes, inspect them, and log observed results separately from prior evidence.
 - **QA to next iteration:** classify defects, risks, and subjective options. Fix verified regressions before adding polish; preserve screenshots and decision rationale for comparison.

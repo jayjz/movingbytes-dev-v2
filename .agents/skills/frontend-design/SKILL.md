@@ -1,17 +1,17 @@
 ---
 name: frontend-design
-description: Design or substantially revise the jaysystems.dev homepage with distinctive, human-centered editorial visual direction. Use for the identity-first pivot, layout, typography, imagery, and responsive implementation; not for routine bug fixes.
+description: Design or substantially revise the jaysystems.dev homepage with distinctive, human-centered editorial visual direction. Use for commercial positioning, layout, typography, imagery, and responsive implementation; not for routine bug fixes.
 ---
 
 # Jaysystems frontend design
 
-Read `AGENTS.md`, the actual homepage/CSS, the existing brand assets, and the reviewed design brief before changing code. This skill applies to the identity-first pivot; the older `portfolio-design` skill is intended for evidence-backed portfolio case studies, not this homepage direction.
+Read `AGENTS.md`, the actual homepage/CSS, the existing brand assets, and the reviewed design brief before changing code. Follow current AGENTS.md; previous identity-pivot briefs and branch instructions are historical. Use `portfolio-design` for evidence-backed case studies.
 
 ## Method
-1. Extract the concrete content: Jay's HVAC/construction troubleshooting experience; present interests in model behavior and agent infrastructure; BibleMap's Jonah experience. Do not invent autobiographical anecdotes, quotes or theological positions.
-2. Sketch two genuinely different homepage compositions using the existing content and design constraints. Select one and briefly justify its first viewport, visual hierarchy, typography, imagery and navigation.
-3. Retain the established near-black/off-white/orange identity where useful, but avoid a repetitive grid of software project cards. Make the human perspective visible before the archive.
-4. Feature BibleMap/Jonah. Feature a second agent/model investigation only after inspecting real source evidence and its limitations. Never fabricate live data, screenshots or test outcomes.
+1. Identify the primary customer, operational problem, bounded offer, credible evidence and next action. Do not invent biographical claims or outcomes.
+2. Compare layout alternatives only when useful; select a commercial-first hierarchy with a clear first viewport and native inquiry path. Avoid redundant research.
+3. Retain established near-black/off-white/orange identity where useful. Prioritize the best end user experience, mobile comprehension and accessible interactions. Use optimistic UI only where appropriate and never falsely confirm operations.
+4. Preserve personal and creative work as secondary depth, frozen authored sections and the evidence archive. Follow AGENTS.md for any protected-content conflict.
 5. Implement in semantic static HTML/CSS and minimal progressive enhancement. Preserve existing URLs and technical evidence sections; no new framework, CMS, dashboard, or content automation.
 6. Review actual desktop/mobile screenshots if browser tooling exists. Iterate on concrete problems: hierarchy, text measure, content density, focus/keyboard, reflow, readability, reduced motion and no-JS.
 7. Keep proposed editorial copy clearly distinguishable from owner-approved personal writing. Report any wording that should be reviewed by Jay.
@@ -24,4 +24,4 @@ Read `AGENTS.md`, the actual homepage/CSS, the existing brand assets, and the re
 - Use the existing `portfolio-qa` skill and repository validation scripts for final testing.
 
 ## Version-control resilience
-After each coherent milestone that leaves the repository in a reviewable state, commit and push to `feat/jaysystems-identity-pivot`. Never push to `main`. If tests fail, report the failure and either fix it before pushing or label the commit explicitly as work-in-progress. No merges or manual production promotions.
+Work on the branch authorized for the current task. Preserve unrelated work. Do not commit, push, merge or deploy without explicit authorization. Historical branch instructions do not authorize writes. Report failed or unavailable verification.

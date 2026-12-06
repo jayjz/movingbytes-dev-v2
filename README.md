@@ -1,15 +1,27 @@
 # jaysystems.dev
 
-Jay's personal intellectual and engineering home, with a separately navigable
-systems library. Handwritten HTML, shared CSS, small progressive-enhancement
+Jay's commercial and professional home, focused on practical workflow improvements
+for HVAC, mechanical and field-service contractors, with personal/research work and
+a separately navigable systems library. This is the intended direction, not a claim
+of completed implementation or validated demand. Handwritten HTML, shared CSS, small progressive-enhancement
 JavaScript, and original SVG diagrams. **No framework, runtime npm dependencies,
 or application build step.**
+
+## Current direction
+
+[AGENTS.md](AGENTS.md) governs current positioning. Start with a recurring
+operational bottleneck, a bounded engagement, credible evidence and the existing
+free 20-minute workflow review. Historical identity-pivot and redesign documents
+are not active branch instructions. Preserve the frozen library inventory and
+protected authored sections; propose any intentional migration for owner review.
 
 ## Pages and files
 
 - `index.html`: Jay, original Sinai artwork, Jonah reflection, Curiosity/TEMPER,
   working principles, three engineering entrances and contact. Personal writing
   and artwork are protected by the frozen M1 inventory.
+- `services.html`: existing contractor services and email-based workflow review;
+  the canonical detailed commercial offer.
 - `work/index.html`: `/work/`, a curated six-collection systems library. Native
   navigation, ten selected entries, no JavaScript or duplicated archive content.
 - `work/evidence.html`: the preserved engineering archive, including CipherLoop

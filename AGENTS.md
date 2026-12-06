@@ -2,31 +2,23 @@
 
 ## Purpose
 
-This repository is Jay's personal intellectual and engineering website. Its primary job is to represent the person and connect his thinking across work, not to function primarily as a portfolio, sales funnel, or repository index.
+JaySystems is Jay's commercial and professional home. Its primary public purpose is to help prospective customers recognize an operational problem Jay can solve, understand a bounded engagement, inspect credible evidence, and initiate a conversation.
 
-The site should communicate who Jay is, how he thinks, what he is currently exploring, and what technical work supports those ideas.
-
-It is not primarily a repository browser, GitHub activity feed, or project catalog.
-
-The intended narrative hierarchy is:
-
-1. Jay
-2. Perspective
-3. Working principles
-4. Current thinking
-5. Selected work
-6. Evidence and wider project history
-7. Contact
-
-GitHub and repository metadata are supporting evidence, not the site's identity.
+The primary audience is small HVAC, mechanical, and field-service contractors with repetitive administrative work or unreliable field-to-office handoffs. Technical teams needing private AI and reliable workflows are secondary. Personal writing, research, Scripture/creative work, and the engineering library remain accessible as secondary depth, not competing primary offers.
 
 ## Positioning
 
-Jay has a background in HVAC/construction field work and builds software. His current interests include model behavior, AI agents and infrastructure, BibleMap's Jonah experience, Scripture, history, philosophy, astronomy, and new technology. His field experience informs a practical habit of checking failed components and communication handoffs. Do not invent a universal thesis connecting these interests.
+Jay helps service contractors reduce repetitive administrative work and improve operational handoffs using practical software and carefully scoped automation. Lead with customer problems such as intake, dispatch, inventory, job closeout and reporting rather than AI architectures.
 
-Do not inflate this positioning into unsupported claims of expertise, scientific validation, production scale, reliability, performance, business outcomes, or uniqueness.
+Three engagement types:
 
-The website should feel like Jay's intellectual and professional home.
+- Workflow Review: map a recurring bottleneck and propose a prioritized implementation roadmap.
+- Operations Automation Pilot: implement and verify one agreed workflow with explicit scope, acceptance criteria and handover.
+- Private AI & Workflow Engineering: scoped private/local AI workflows, evaluation and human approval boundaries for technical teams when appropriate.
+
+The existing free 20-minute workflow review and email inquiry mechanism are the primary next action unless Jay approves another booking destination. Do not promise prices, timelines, integrations, privacy guarantees or savings without evidence or agreement.
+
+Jay's HVAC/construction experience, business administration education and software work establish relevant background. Engineering demonstrations are not paid client case studies. Distinguish demonstrated capabilities from hypothetical outcomes. The offer is not evidence of validated demand.
 
 ## Design direction
 
@@ -46,25 +38,22 @@ Visual identity:
 
 Avoid generic SaaS cards, dashboard aesthetics, excessive GitHub-like UI, decorative complexity, and trend-driven redesigns that weaken Jay's identity.
 
-The site should feel editorial, technical, personal, and deliberate.
+The site should feel editorial, technical, human, and commercially legible. Prioritize the best end user experience over decorative complexity.
 
 ## Information architecture
 
-Personal sections should lead.
+Lead with the operational problem, bounded offer and obvious next action. A busy contractor should understand the offer within the first viewport. Reuse services.html as the detailed commercial page. Keep personal writing, creative work, research and the engineering archive accessible as secondary depth.
 
-Prefer this order for the next homepage revision (proposed, not yet implemented):
+Preserve public routes, fragments, generated-content boundaries, evidence and the frozen preservation contract in docs/systems-library-inventory.json and scripts/library-contract.cjs. The exact markup of #top, #about, #now, #curiosity, #principles and #contact is protected. Prefer an additive commercial lead outside protected elements and refinement of services.html. If intentional changes to protected content are necessary, identify the exact conflict and propose a narrowly scoped owner-reviewed migration before modifying the preservation contract. Never silently recapture the inventory, remove evidence, or weaken tests.
 
-- Human introduction and perspective
-- Current explorations: BibleMap/Jonah and one source-verified model/agent investigation (omit a second feature if no suitable evidence exists)
-- One specific authored observation
-- Selective past work with the full evidence archive still reachable
-- About / contact
+Historical identity-pivot, redesign and library documents are records of previous milestones. Current AGENTS.md governs positioning; old branch instructions do not authorize writes. Do not create competing service routes, a journal, CMS or framework.
 
-Do not automatically create a journal, CMS, publishing pipeline, extra routes, or a new frontend framework. Preserve existing URLs.
+## End user experience
 
-Repository names should not dominate the first viewport.
-
-Feature current work according to actual attention and demonstrable substance, not repo count. The Jonah experience is a creative/Scripture exploration; do not force it into a technical evidence template. For technical experiments, distinguish observed evidence from hypotheses. Project names should not dominate the first viewport.
+- Optimize for the best end user experience: immediate comprehension, clear navigation, responsive design, readable typography, keyboard operation and accessible native inquiry paths.
+- Apply optimistic UI only to appropriate reversible operations with reliable reconciliation. Never claim an email was sent, a booking completed or text copied before the relevant operation succeeds. Provide truthful pending, success and error states.
+- Preserve no-JavaScript functionality, reduced motion and existing visual tokens. Avoid unnecessary animation, trackers or dependencies.
+- For commercial frontend work, read .agents/skills/frontend-design/SKILL.md, .agents/skills/portfolio-design/SKILL.md, .agents/skills/visual-critique/SKILL.md and .agents/skills/portfolio-qa/SKILL.md. Apply experience-budget and mechanism-storytelling when relevant. Keep research proportional to the task; inspect actual browser screenshots before claiming visual quality.
 
 ## Content ownership
 
@@ -199,7 +188,7 @@ Before substantial changes:
 3. Confirm the current branch and baseline.
 4. Read the affected HTML, CSS, scripts, data files, and relevant documentation.
 5. Identify which content is authored versus evidence-backed.
-6. Create a scoped implementation plan.
+6. Create a scoped implementation plan; inspect previous commercial work before duplicating it. Use the current user-authorized branch.
 
 During implementation:
 
@@ -250,18 +239,13 @@ Also verify:
 - case-study routes
 - generated-section freshness
 - favicon references when applicable
+- homepage/services inquiry paths, truthful interaction feedback and native email fallback
+- customer comprehension and actual mobile/desktop screenshots
 
 Browser automation supports review but does not replace manual visual inspection.
 
 ## Decision rule
 
-When choosing between:
+Prefer clear credible customer outcomes and the best end user experience over repository detail, generated metadata, instrumentation or decorative novelty. Preserve personal voice and evidence as meaningful secondary depth. Do not sacrifice accessibility or evidence integrity.
 
-- more repository detail
-- more generated metadata
-- more instrumentation
-- more personal clarity
-
-prefer personal clarity unless the additional technical detail materially improves evidence or credibility.
-
-The site should make Jay's perspective visible through specific writing and current work, then make technical claims inspectable. Codex may propose copy, but personal voice and autobiographical claims require Jay's review before publication.
+Autobiographical claims, new commercial promises and revisions to protected authored material require Jay's review. Do not commit, push, merge, deploy, publish, spend money or delete existing work without explicit authorization for that action. A push to main may trigger automatic hosting deployment.
