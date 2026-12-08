@@ -129,9 +129,8 @@ async function startPreview() {
     });
 }
 
-async function checkServicesContact(page) {
-    const reviewLinks = page.getByRole('link', { name: 'Request a free workflow review', exact: true });
-    assert.equal(await reviewLinks.count(), 2);
+async function checkReviewLinks(reviewLinks, count) {
+    assert.equal(await reviewLinks.count(), count);
     for (const link of await reviewLinks.all()) {
         assert.equal(await link.isVisible(), true);
         const uri = new URL(await link.getAttribute('href'));
@@ -140,6 +139,11 @@ async function checkServicesContact(page) {
         assert.equal(uri.searchParams.get('subject'), 'Workflow review');
         assert.match(uri.searchParams.get('body'), /Company:.*\r\nRepetitive workflow:.*\r\nCurrent tools:.*\r\nDesired improvement:/);
     }
+}
+
+async function checkServicesContact(page) {
+    const reviewLinks = page.getByRole('link', { name: 'Request a free workflow review', exact: true });
+    await checkReviewLinks(reviewLinks, 2);
     await page.keyboard.press('Tab');
     const active = page.locator(':focus');
     assert.equal(await active.getAttribute('href'), await reviewLinks.first().getAttribute('href'));
@@ -163,7 +167,7 @@ fs.mkdirSync(out, { recursive: true });
     ]) {
         if (process.env.PORTFOLIO_QA_PAGE && process.env.PORTFOLIO_QA_PAGE !== label) continue;
         for (const width of [320, 390, 768, 1280, 1440]) {
-            const height = label === 'services' ? ({ 320: 568, 390: 700 }[width] ?? 900) : 900;
+            const height = ['home', 'services'].includes(label) ? ({ 320: 568, 390: 700 }[width] ?? 900) : 900;
             const context = await browser.newContext({ viewport: { width, height } });
             const page = await context.newPage();
             const errors = [];
@@ -239,17 +243,25 @@ fs.mkdirSync(out, { recursive: true });
                 }
             }
             if (label === 'home') {
+                const reviewLink = page.locator('#workflow .button--primary');
+                await checkReviewLinks(reviewLink, 1);
+                for (const locator of [page.locator('#workflow-title'), page.locator('.commercial-summary'), reviewLink]) {
+                    const bounds = await locator.boundingBox();
+                    assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= height, 'Commercial lead is in the first viewport');
+                }
                 const opening = await page.evaluate(() => {
                     const ids = ['top', 'about', 'now', 'curiosity', 'principles', 'work'];
                     const sections = [...document.querySelectorAll('main > section')];
                     return {
                         order: ids.map(id => sections.indexOf(document.getElementById(id))),
-                        githubInOpening: document.querySelectorAll('.site-header a[href*="github.com"], #top a[href*="github.com"]').length
+                        githubInOpening: document.querySelectorAll(
+                            '.site-header a[href*="github.com"], #workflow a[href*="github.com"], #top a[href*="github.com"]'
+                        ).length
                     };
                 });
                 assert.ok(
                     opening.order.every((n, i, list) => n >= 0 && (i === 0 || n > list[i - 1])),
-                    'Personal opening, Jonah and curiosity lead into principles and three engineering doors'
+                    'Notebook, Jonah and curiosity lead into principles and three engineering doors'
                 );
                 assert.equal(opening.githubInOpening, 0);
                 assert.equal(await page.locator('.system-door').count(), 3);
@@ -366,13 +378,13 @@ fs.mkdirSync(out, { recursive: true });
                 }
                 const overlap = await page.evaluate(() => {
                     const mount = document.querySelector('.observer-mount').getBoundingClientRect();
-                    return ['h1', '.mastery-intro', '.mastery-identity p'].some(selector => {
+                    return ['#top h1', '.mastery-intro', '.mastery-identity p'].some(selector => {
                         const text = document.querySelector(selector).getBoundingClientRect();
                         return mount.left < text.right && mount.right > text.left && mount.top < text.bottom && mount.bottom > text.top;
                     });
                 });
                 assert.equal(overlap, false, `Observer overlaps text at ${width}`);
-                await page.locator('.site-nav a[href="#work"]').click();
+                await page.locator('.notebook-nav a[href="#work"]').click();
                 await page.waitForFunction(() => location.hash === '#work');
                 await page.goBack();
                 assert.equal(new URL(page.url()).hash, '#main');
@@ -588,8 +600,9 @@ fs.mkdirSync(out, { recursive: true });
             page.on('pageerror', error => errors.push(error.message));
             await page.goto(base + route, { waitUntil: 'networkidle' });
             if (mode.startsWith('large-text')) await page.addStyleTag({ content: 'html { font-size: 200%; }' });
-            assert.equal(await page.locator('h1').isVisible(), true);
+            assert.equal(await page.locator(label === 'home' ? '#workflow-title' : 'h1').isVisible(), true);
             if (label === 'home') {
+                assert.equal(await page.locator('#top h1').isVisible(), true);
                 await checkAuthoredMaterial(page, mode, mode);
                 assert.equal(await page.locator('.threshold-instrument').isVisible(), true);
                 if (mode === 'no-js' || mode === 'blocked-threshold-script') {
@@ -747,6 +760,13 @@ fs.mkdirSync(out, { recursive: true });
             assert.deepEqual(errors, [], `${label} page errors in ${mode}`);
             if (label === 'home') await page.screenshot({ path: path.join(out, `${mode}-home.png`), fullPage: true });
             if (label === 'home' && mode === 'no-js') {
+                const reviewLink = page.locator('#workflow .button--primary');
+                await checkReviewLinks(reviewLink, 1);
+                await page.keyboard.press('Tab');
+                assert.equal(
+                    await reviewLink.evaluate(el => el === document.activeElement && getComputedStyle(el).outlineStyle === 'solid'),
+                    true
+                );
                 const entrance = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work with me', exact: true });
                 await entrance.focus();
                 assert.equal(await entrance.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');

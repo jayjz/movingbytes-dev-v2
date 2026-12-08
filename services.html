@@ -36,27 +36,25 @@
     </head>
     <body>
         <a href="#main" class="skip-link">Skip to content</a>
-        <header class="site-header">
+        <header class="site-header commercial-header">
             <div class="site-header__inner">
-                <a href="/index.html#top" class="brand" aria-label="Jay / jaysystems.dev home">
-                    <span class="brand__name">jay</span>
-                    <span class="brand__domain">jaysystems.dev</span>
+                <a href="/index.html" class="brand" aria-label="JaySystems home">
+                    <img src="/favicon.svg" width="28" height="28" alt="" />
+                    <span>JaySystems</span>
                 </a>
                 <nav class="site-nav" aria-label="Primary">
-                    <a href="/services.html" aria-current="page">Services</a>
-                    <a href="/work/">Systems library</a>
+                    <a href="/services.html" aria-current="page">Work with me</a>
+                    <a href="/work/">Engineering</a>
+                    <a href="/index.html#top">Notebook</a>
                 </nav>
             </div>
         </header>
 
         <main id="main" class="container services" tabindex="-1">
             <header id="services-intro" class="services-intro">
-                <p class="eyebrow">Reliable automation for real-world operations</p>
-                <h1>Stop losing time between the field and the office.</h1>
-                <p class="services-lead">
-                    I help HVAC, mechanical, and service contractors cut repeat office work and missed handoffs, starting with the tools
-                    you already use.
-                </p>
+                <p class="commercial-kicker">For HVAC and service contractors</p>
+                <h1>Fix one handoff at a time.</h1>
+                <p class="services-lead">I map repetitive work and missed handoffs, then build and verify one agreed improvement.</p>
                 <p class="services-byline">HVAC field experience. A business administration degree. Software engineering.</p>
                 <div class="hero__actions">
                     <a
@@ -64,46 +62,30 @@
                         href="mailto:wizardordinals@gmail.com?subject=Workflow%20review&amp;body=Hi%20Jay%2C%0D%0A%0D%0ACompany%3A%20%0D%0ARepetitive%20workflow%3A%20%0D%0ACurrent%20tools%3A%20%0D%0ADesired%20improvement%3A%20"
                         >Request a free workflow review</a
                     >
-                    <a class="text-link" href="#engineering">See how I approach engineering problems <span aria-hidden="true">↓</span></a>
+                    <a class="text-link" href="#workflow-review">See what you get <span aria-hidden="true">↓</span></a>
                 </div>
                 <p class="services-call-note">20-minute call. No purchase or technical preparation required.</p>
             </header>
 
-            <section class="services-section" aria-labelledby="friction-title">
-                <h2 id="friction-title">Where the work gets stuck</h2>
-                <ul class="services-friction">
-                    <li>A technician finishes a job, but the paperwork waits before the office can invoice it.</li>
-                    <li>Someone types the same job details into a field app, a spreadsheet, and accounting software.</li>
-                    <li>An estimate goes out or an inquiry comes in, and no one follows up.</li>
-                    <li>Technicians and office staff each think the other is handling the next step.</li>
-                </ul>
-            </section>
-
-            <section class="services-section" aria-labelledby="approach-title">
-                <h2 id="approach-title">Start with the handoff</h2>
-                <p>
-                    My background spans HVAC and construction field work, business administration, and software engineering. Before
-                    building anything, I look at what technicians can capture on site, what the office needs to move a job forward, and
-                    who can resolve missing information.
-                </p>
-            </section>
-
             <section id="workflow-review" class="services-section" aria-labelledby="offer-title">
-                <h2 id="offer-title">Workflow Review &amp; Automation Pilot</h2>
+                <div>
+                    <h2 id="offer-title">From first call to handover</h2>
+                    <p class="services-note">Bring a late invoice, a missed follow-up, or a task someone keeps doing twice.</p>
+                </div>
                 <ol class="services-steps">
                     <li>
                         <strong>Start with a free 20-minute call.</strong>
-                        Bring one recurring bottleneck. No technical documentation is needed. We’ll identify where it costs time and who
-                        is affected.
+                        Bring one recurring bottleneck. No technical documentation is needed. We’ll identify where it costs time and who is
+                        affected.
                     </li>
                     <li>
-                        <strong>Scope an assessment if there’s a fit.</strong>
-                        I’ll map the workflow, measure the starting point, and estimate potential savings, costs, and risks. We’ll check
-                        what your tools can support.
+                        <strong>Workflow Review.</strong>
+                        If there’s a fit, we can scope a separate review. You get a map of the handoff and a prioritized plan that accounts
+                        for costs, risks, and what your tools support.
                     </li>
-                    <li>
-                        <strong>Pilot one validated improvement.</strong>
-                        If the assessment shows the change is feasible and worthwhile, we’ll agree separately on what to implement.
+                    <li id="automation-pilot">
+                        <strong>Operations Automation Pilot.</strong>
+                        We agree on one change, how to measure success, and who handles exceptions before I build it.
                     </li>
                     <li>
                         <strong>Verify and hand over.</strong>
@@ -132,10 +114,8 @@
                     <div>
                         <dt>What we’d measure</dt>
                         <dd>
-                            Measure the time from job completion to invoice sent, administrative effort, and billing corrections against
-                            the baseline. If re-entry falls by six minutes per job across 120 jobs a month, that frees up 12 hours. At $30 an
-                            hour, that’s $360 a month in gross labor capacity before implementation and operating costs. Cash savings would
-                            depend on how the business uses that time.
+                            Compare the time from job completion to invoice sent, office effort, and billing corrections with the starting
+                            point.
                         </dd>
                     </div>
                 </dl>
@@ -143,8 +123,10 @@
 
             <section id="engineering" class="services-section" aria-labelledby="engineering-title">
                 <div>
-                    <h2 id="engineering-title">Keep control of your workflow</h2>
-                    <p class="services-note">These engineering studies illustrate design choices, not client results.</p>
+                    <h2 id="engineering-title">Engineering examples</h2>
+                    <p class="services-note">
+                        Demonstrations from my own engineering projects. Each link includes the evidence and its limits.
+                    </p>
                 </div>
                 <dl class="services-rows">
                     <div>
@@ -169,6 +151,19 @@
                         </dd>
                     </div>
                 </dl>
+            </section>
+
+            <section class="services-section" aria-labelledby="private-ai-title">
+                <h2 id="private-ai-title">Private AI &amp; Workflow Engineering</h2>
+                <div>
+                    <p>
+                        For technical teams, I can scope a private or local AI workflow around your deployment constraints, how you’ll
+                        evaluate it, and which decisions stay with people.
+                    </p>
+                    <a class="text-link" href="mailto:wizardordinals@gmail.com?subject=Engineering%20inquiry"
+                        >Email Jay about an engineering workflow</a
+                    >
+                </div>
             </section>
 
             <section class="services-section" aria-labelledby="questions-title">
